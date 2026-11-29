@@ -45,8 +45,9 @@ the usual MDM mechanism, but I have not run it in Jamf or Intune.
 | Linux | `/etc/claude-code/managed-settings.json` and `hooks/` | `/etc/codex/requirements.toml`, `/etc/codex/managed_config.toml` | Configuration management (Ansible or similar), files `root:root` mode `0644`. |
 | Windows | `C:\Program Files\ClaudeCode\managed-settings.json` (or the `HKLM\SOFTWARE\Policies\ClaudeCode` registry value) | `%ProgramData%\OpenAI\Codex\requirements.toml`; the docs put `managed_config.toml` in `~/.codex`, which the user can edit | Intune Win32 app or a remediation script. The hook path in `args` has to change, and Python has to be present. Not tested at all. |
 
-The auditor's `--format oneline` prints one line such as
-`FAIL 3 control(s) at or above high: CC-02,CC-05,CX-02 (failed total 5/31)`.
+The auditor's `--format oneline` prints one line. On the non-compliant
+fixture with `--fail-on critical` it prints
+`FAIL 5 control(s) at or above critical: CC-02,CC-15,CX-02,CX-04,CX-13 (failed total 30/31)`.
 An MDM inventory script (a Jamf extension attribute, an Intune remediation
 detection script) could run it and report that line. I have not tested it in
 either, and each MDM expects its own output format, so the wrapper script

@@ -17,10 +17,10 @@ def render_table(audit: Audit, verbose: bool = False) -> str:
     for r in audit.results:
         lines.append(f"{r.control_id:<6} {r.status:<6} {r.severity.label:<8}  {r.title}")
         if not r.passed or verbose:
-            for chunk in textwrap.wrap(r.detail, width=70):
+            for chunk in textwrap.wrap(r.detail, width=70, break_on_hyphens=False):
                 lines.append(f"{'':<24}{chunk}")
             for item in r.evidence if (verbose or not r.passed) else []:
-                for i, chunk in enumerate(textwrap.wrap(item, width=68)):
+                for i, chunk in enumerate(textwrap.wrap(item, width=68, break_on_hyphens=False)):
                     lines.append(f"{'':<24}{'- ' if i == 0 else '  '}{chunk}")
     passed = sum(r.passed for r in audit.results)
     lines.append("-" * 78)
