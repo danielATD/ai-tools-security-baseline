@@ -135,8 +135,8 @@ not take `sandbox_mode` from `config.toml`: without `-c sandbox_mode=...` or
 
 ## The auditor and the hook
 
-- 144 pytest tests (`pytest -q`), all passing on this machine. CI on GitHub has
-  not run yet because nothing has been pushed.
+- 144 pytest tests (`pytest -q`), all passing on this machine and in CI on
+  GitHub.
 - The auditor never opens a socket (a test replaces `socket.socket` with a
   function that fails) and writes nothing (a test compares file sizes and
   modification times before and after).

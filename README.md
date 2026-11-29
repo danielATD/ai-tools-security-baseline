@@ -1,5 +1,7 @@
 # AI tools security baseline
 
+[![CI](https://github.com/danielATD/ai-tools-security-baseline/actions/workflows/ci.yml/badge.svg)](https://github.com/danielATD/ai-tools-security-baseline/actions/workflows/ci.yml)
+
 A security baseline for AI coding assistants on company workstations (Claude
 Code and the OpenAI Codex CLI), a read-only auditor that checks a machine
 against it, and a hook that blocks the most common ways a secret leaks.
@@ -202,8 +204,7 @@ through MDM.
 
 ## Tests
 
-144 pytest tests and ruff, run in CI on every push and pull request (the CI
-has not run on GitHub yet because the repository has not been pushed). Last
+144 pytest tests and ruff, run in CI on every push and pull request. Last
 local run:
 
 ```
