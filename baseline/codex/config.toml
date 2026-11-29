@@ -1,0 +1,27 @@
+# Codex hardened defaults (baseline).
+# Deploy as /etc/codex/managed_config.toml (Linux and macOS) so these values
+# override the user's ~/.codex/config.toml and -c flags at every start, or use
+# it as ~/.codex/config.toml on a machine without managed configuration.
+# Users can still change these during a session; requirements.toml is what
+# enforces. See README.md.
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "cached"
+
+# Store the CLI login in the OS credential store, not in ~/.codex/auth.json.
+# "keyring" fails when no credential store is available (headless Linux).
+cli_auth_credentials_store = "keyring"
+
+[sandbox_workspace_write]
+network_access = false
+
+[shell_environment_policy]
+# Pass a trimmed environment to commands and drop variables whose names
+# contain KEY, SECRET or TOKEN.
+inherit = "core"
+ignore_default_excludes = false
+
+[history]
+# Do not write prompts to ~/.codex/history.jsonl.
+persistence = "none"
