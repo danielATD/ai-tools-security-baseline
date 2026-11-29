@@ -1,0 +1,6 @@
+# Invented user config for tests. Nothing here is real.
+model = "example-model"
+
+[mcp_servers.team-docs]
+url = "https://mcp.example.test/docs"
+bearer_token_env_var = "TEAM_DOCS_TOKEN"

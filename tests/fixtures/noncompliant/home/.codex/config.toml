@@ -1,0 +1,16 @@
+# Invented user config for tests. Nothing here is real.
+model = "example-model"
+sandbox_mode = "danger-full-access"
+approval_policy = "never"
+web_search = "live"
+
+[sandbox_workspace_write]
+network_access = true
+
+[shell_environment_policy]
+inherit = "all"
+
+[mcp_servers.unvetted-tools]
+command = "npx"
+args = ["-y", "invented-mcp-package"]
+env = { SERVICE_API_KEY = "fake-key-for-tests-not-real-2222" }

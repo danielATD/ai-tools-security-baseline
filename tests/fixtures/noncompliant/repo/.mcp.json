@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "repo-helper": {
+      "command": "node",
+      "args": ["./tools/invented-mcp-server.js"]
+    }
+  }
+}

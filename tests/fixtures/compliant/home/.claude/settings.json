@@ -1,0 +1,8 @@
+{
+  "theme": "dark",
+  "model": "example-model",
+  "permissions": {
+    "allow": ["Bash(npm test)"]
+  },
+  "cleanupPeriodDays": 60
+}

@@ -1,0 +1,13 @@
+{
+  "numStartups": 3,
+  "mcpServers": {
+    "team-docs": {
+      "type": "http",
+      "url": "https://mcp.example.test/docs",
+      "headers": {
+        "Authorization": "Bearer ${TEAM_DOCS_TOKEN}"
+      }
+    }
+  },
+  "projects": {}
+}

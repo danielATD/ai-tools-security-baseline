@@ -1,0 +1,36 @@
+# Codex admin-enforced requirements (baseline).
+# Deploy to /etc/codex/requirements.toml (Linux and macOS) or
+# %ProgramData%\OpenAI\Codex\requirements.toml (Windows). See README.md.
+# Users cannot override these values with config.toml, profiles or -c flags.
+
+# No full-access sandbox, so `--sandbox danger-full-access` and `--yolo` fall back.
+allowed_sandbox_modes = ["read-only", "workspace-write"]
+
+# No "never ask" approvals. "untrusted" is kept so projects marked
+# trust_level = "untrusted" keep their stricter approval behaviour.
+allowed_approval_policies = ["untrusted", "on-request"]
+
+# Cached web search only (an OpenAI-maintained index). "disabled" stays allowed.
+allowed_web_search_modes = ["cached"]
+
+# Sandboxed commands cannot read these paths. Plain paths only: see
+# docs/verification.md for why glob patterns are not used here.
+[permissions.filesystem]
+deny_read = [
+  "~/.ssh",
+  "~/.aws",
+  "~/.kube",
+  "~/.config/gcloud",
+  "~/.azure",
+  "~/.docker/config.json",
+  "~/.netrc",
+  "~/.git-credentials",
+  "~/.npmrc",
+  "~/.pypirc",
+]
+
+# MCP allowlist. Present but empty means the client disables every MCP server.
+# Add approved servers as [mcp_servers.<name>] with an identity, for example:
+#   [mcp_servers.docs]
+#   identity = { command = "/usr/local/bin/approved-docs-mcp" }
+[mcp_servers]

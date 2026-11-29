@@ -1,0 +1,13 @@
+{
+  "numStartups": 12,
+  "mcpServers": {
+    "unvetted-search": {
+      "type": "http",
+      "url": "https://mcp.example.test/search",
+      "headers": {
+        "Authorization": "Bearer fake-token-for-tests-not-real-1111"
+      }
+    }
+  },
+  "projects": {}
+}
