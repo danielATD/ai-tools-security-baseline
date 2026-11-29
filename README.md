@@ -202,7 +202,7 @@ through MDM.
 
 ## Tests
 
-142 pytest tests and ruff, run in CI on every push and pull request (the CI
+144 pytest tests and ruff, run in CI on every push and pull request (the CI
 has not run on GitHub yet because the repository has not been pushed). Last
 local run:
 
@@ -211,7 +211,7 @@ $ .venv/bin/ruff check . && .venv/bin/ruff format --check .
 All checks passed!
 31 files already formatted
 $ .venv/bin/pytest
-142 passed in 1.13s
+144 passed in 1.10s
 ```
 
 The tests cover a compliant and a non-compliant fixture workstation (every

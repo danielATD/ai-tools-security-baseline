@@ -16,6 +16,7 @@ profiles, are not evaluated by this tool.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -112,27 +113,47 @@ def _result(cid: str, title: str, sev: Severity, passed: bool, detail: str, evid
     return Result(cid, TOOL, title, sev, passed, detail, list(evidence or []))
 
 
-def _server_approved(name: str, server: dict[str, Any], approved: dict[str, Any]) -> bool:
-    entry = approved.get(name)
-    if not isinstance(entry, dict):
+def _value_matches(rule: Any, actual: Any) -> bool:
+    """Match one documented identity rule: exact, prefix or full-value regex."""
+    if isinstance(rule, str):
+        return actual == rule
+    if not isinstance(rule, dict) or not isinstance(actual, str):
         return False
-    identity = entry.get("identity")
+    mode = rule.get("match", "exact")
+    if mode == "exact":
+        return actual == rule.get("value")
+    if mode == "prefix":
+        return actual.startswith(str(rule.get("value", "")))
+    if mode == "regex":
+        try:
+            return re.fullmatch(str(rule.get("expression", "")), actual) is not None
+        except re.error:
+            return False
+    return False
+
+
+def _server_approved(name: str, server: dict[str, Any], approved: dict[str, Any]) -> bool:
+    """Name and identity must both match, per the managed-configuration docs."""
+    entry = approved.get(name)
+    identity = entry.get("identity") if isinstance(entry, dict) else None
     if not isinstance(identity, dict):
         return False
     if "command" in identity:
         want = identity["command"]
         if isinstance(want, str):
+            # The string form matches only the command, not args, cwd or env.
             return server.get("command") == want
         if isinstance(want, dict):
-            return server.get("command") == want.get("executable")
+            if server.get("command") != want.get("executable"):
+                return False
+            rules = want.get("args")
+            if rules is None:
+                return True
+            args = server.get("args") or []
+            return len(rules) == len(args) and all(_value_matches(r, a) for r, a in zip(rules, args, strict=True))
+        return False
     if "url" in identity:
-        want = identity["url"]
-        if isinstance(want, str):
-            return server.get("url") == want
-        if isinstance(want, dict) and want.get("match", "exact") == "exact":
-            return server.get("url") == want.get("value")
-        if isinstance(want, dict) and want.get("match") == "prefix":
-            return str(server.get("url", "")).startswith(str(want.get("value", "")))
+        return _value_matches(identity["url"], server.get("url"))
     return False
 
 

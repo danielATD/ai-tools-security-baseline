@@ -202,3 +202,34 @@ def test_granular_approval_policy_is_not_treated_as_never(tmp_path):
     ws.write("home/.codex/config.toml", "approval_policy = { granular = { sandbox_approval = true, rules = true } }\n")
     result = ws.codex()["CX-05"]
     assert result.passed and "granular" in result.detail
+
+
+def test_mcp_allowlist_structured_command_checks_args(tmp_path):
+    ws = make(tmp_path, None)
+    ws.write(
+        "etc/codex/requirements.toml",
+        "[mcp_servers.internal.identity]\n"
+        'command = { executable = "/usr/local/bin/internal-mcp", args = [\n'
+        '  { match = "exact", value = "serve" },\n'
+        '  { match = "prefix", value = "--workspace=" },\n'
+        "] }\n",
+    )
+    good = '[mcp_servers.internal]\ncommand = "/usr/local/bin/internal-mcp"\nargs = ["serve", "--workspace=/w"]\n'
+    ws.write("home/.codex/config.toml", good)
+    assert ws.codex()["CX-09"].evidence == []
+    ws.write("home/.codex/config.toml", good.replace('"serve"', '"debug"'))
+    assert len(ws.codex()["CX-09"].evidence) == 1
+    ws.write("home/.codex/config.toml", good.replace(', "--workspace=/w"', ""))
+    assert len(ws.codex()["CX-09"].evidence) == 1
+
+
+def test_mcp_allowlist_url_regex(tmp_path):
+    ws = make(tmp_path, None)
+    ws.write(
+        "etc/codex/requirements.toml",
+        '[mcp_servers.r.identity]\nurl = { match = "regex", expression = "https://mcp\\\\.example\\\\.test/v[0-9]+" }\n',
+    )
+    ws.write("home/.codex/config.toml", '[mcp_servers.r]\nurl = "https://mcp.example.test/v2"\n')
+    assert ws.codex()["CX-09"].evidence == []
+    ws.write("home/.codex/config.toml", '[mcp_servers.r]\nurl = "https://mcp.example.test/v2/extra"\n')
+    assert len(ws.codex()["CX-09"].evidence) == 1
