@@ -141,7 +141,7 @@ class ClaudeConfig:
         projects = dig(self.claude_json.data, "projects", {}) if self.claude_json.ok else {}
         if not isinstance(projects, dict):
             return {}
-        entry = projects.get(str(self.repo))
+        entry = projects.get(str(self.repo.resolve()))
         return entry if isinstance(entry, dict) else {}
 
     def repo_trusted(self) -> bool:

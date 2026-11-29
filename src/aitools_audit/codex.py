@@ -50,7 +50,7 @@ class CodexConfig:
         projects = dig(self.user.data, "projects", {}) if self.user.ok else {}
         if not isinstance(projects, dict):
             return False
-        entry = projects.get(str(self.repo))
+        entry = projects.get(str(self.repo.resolve()))
         return isinstance(entry, dict) and entry.get("trust_level") == "trusted"
 
     def layers(self) -> list[tuple[str, dict[str, Any]]]:

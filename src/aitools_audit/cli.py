@@ -48,8 +48,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def run_audit(args: argparse.Namespace) -> Audit:
-    home = args.home.expanduser().resolve()
-    repo = args.repo.expanduser().resolve()
+    home = args.home.expanduser()
+    repo = args.repo.expanduser()
     results, sources, errors = [], [], []
     notes = ["MDM profiles, the Windows registry and server- or cloud-delivered policy are not read; only files are."]
     if args.tool in ("all", "claude"):
