@@ -20,6 +20,7 @@
       "Read(~/.codex/auth.json)"
     ]
   },
+  "disableAutoMode": "disable",
   "allowManagedPermissionRulesOnly": true,
   "allowManagedHooksOnly": true,
   "allowManagedMcpServersOnly": true,
