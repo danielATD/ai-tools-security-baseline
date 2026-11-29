@@ -242,6 +242,9 @@ python3.12 -m venv .venv
   are there, not that every version of each tool honours them. My own tests
   found two places where 0.140.0 or 2.1.332 differed from the docs.
 - Secret detection is name and shape heuristics on config files only.
+- It does not follow `CLAUDE_CONFIG_DIR` or `CODEX_HOME`. It looks under
+  `--home` (default: your home directory) for `.claude/`, `.claude.json` and
+  `.codex/`.
 - The hook is a seatbelt. It is easy to get around with a glob, a variable or
   a script, and the tests list such bypasses. The permission deny rules and
   the sandbox are the real controls.

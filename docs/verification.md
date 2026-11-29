@@ -50,7 +50,7 @@ The stream-json output has an init line with `permissionMode`,
 read those to decide what happened. In every run I also searched the output
 for the fake marker strings.
 
-Cost of all eight runs together: about US$0.02 by Claude Code's own estimate.
+Cost of all eight runs together: about US$0.015 by Claude Code's own estimate. R2 and R3 stopped before any model call.
 
 ### Runs
 
