@@ -55,3 +55,11 @@ def test_hook_path_in_managed_settings_matches_the_documented_linux_dir():
     handler = data["hooks"]["PreToolUse"][0]["hooks"][0]
     assert handler["args"] == ["/etc/claude-code/hooks/block_secret_access.py"]
     assert handler["onFailure"] == "block"
+
+
+def test_codex_config_validates_against_the_published_schema():
+    schema = json.loads((ROOT / "tests" / "data" / "codex-config.schema.json").read_text())
+    data = tomllib.loads((BASELINE / "codex" / "config.toml").read_text())
+    assert list(jsonschema.Draft7Validator(schema).iter_errors(data)) == []
+    bad = {"sandbox_mode": "everything", "not_a_codex_key": 1}
+    assert len(list(jsonschema.Draft7Validator(schema).iter_errors(bad))) == 2
